@@ -48,6 +48,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/pet/owner-or-pet";
 };
 
 	export namespace PetPets {
@@ -58,6 +60,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	species?: "Cat" | "Dog" | "Monkey" | "Pig";
 }[];
 };
+
+	export const Path = "/pet";
 };
 
 	export namespace ServiceIdPersonBulkBulkCreatePerson {
@@ -89,6 +93,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/{service_id}/person/bulk";
 
 	export interface PathParameters {
 	service_id: number;
@@ -140,6 +146,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 };
 };
 
+	export const Path = "/{service_id}/person/bulk";
+
 	export interface PathParameters {
 	service_id: number;
 };
@@ -189,6 +197,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/{service_id}/person/bulk";
 
 	export interface PathParameters {
 	service_id: number;
@@ -240,6 +250,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 };
 };
 
+	export const Path = "/{service_id}/person";
+
 	export interface PathParameters {
 	service_id: number;
 };
@@ -286,6 +298,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 };
 };
 
+	export const Path = "/{service_id}/person/dataclass";
+
 	export interface PathParameters {
 	service_id: number;
 };
@@ -325,6 +339,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 };
 };
 
+	export const Path = "/{service_id}/person";
+
 	export interface PathParameters {
 	service_id: number;
 };
@@ -352,6 +368,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/{service_id}/person/{person_id}";
 
 	export interface PathParameters {
 	person_id: string;
@@ -385,6 +403,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 };
 };
 
+	export const Path = "/{service_id}/person/{person_id}";
+
 	export interface PathParameters {
 	person_id: string;
 	service_id: number;
@@ -416,6 +436,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/{service_id}/person/{person_id}";
 
 	export interface PathParameters {
 	person_id: string;
@@ -463,6 +485,8 @@ def test_openapi_to_typescript_converter(person_controller: type[Controller], pe
 	status_code: number;
 };
 };
+
+	export const Path = "/{service_id}/person/{person_id}";
 
 	export interface PathParameters {
 	person_id: string;

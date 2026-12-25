@@ -11,7 +11,9 @@ from litestar._openapi.typescript_converter.schema_parsing import (
     parse_schema,
 )
 from litestar._openapi.typescript_converter.types import (
+    TypeScriptConst,
     TypeScriptInterface,
+    TypeScriptLiteral,
     TypeScriptNamespace,
     TypeScriptPrimitive,
     TypeScriptProperty,
@@ -271,7 +273,7 @@ def convert_openapi_to_typescript(openapi_schema: OpenAPI, namespace: str = "API
 
     operations: list[TypeScriptNamespace] = []
 
-    for path_item in openapi_schema.paths.values():
+    for path, path_item in openapi_schema.paths.items():
         shared_params = [
             get_openapi_type(p, components=openapi_schema.components) for p in (path_item.parameters or [])
         ]
@@ -279,6 +281,7 @@ def convert_openapi_to_typescript(openapi_schema: OpenAPI, namespace: str = "API
             if (
                 operation := cast("Operation | None", getattr(path_item, method.lower(), "None"))
             ) and operation.operation_id:
+                path_const = TypeScriptConst("Path", TypeScriptLiteral(path))
                 params = parse_params(
                     [
                         *(
@@ -303,7 +306,7 @@ def convert_openapi_to_typescript(openapi_schema: OpenAPI, namespace: str = "API
                 operations.append(
                     TypeScriptNamespace(
                         normalize_typescript_namespace(operation.operation_id, allow_quoted=False),
-                        tuple(container for container in (*params, request_body, *responses) if container),
+                        tuple(container for container in (*params, path_const, request_body, *responses) if container),
                     )
                 )
 

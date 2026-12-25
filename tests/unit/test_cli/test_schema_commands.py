@@ -105,6 +105,37 @@ def test_openapi_typescript_command_without_jsbeautifier(
     assert mock_path_write_text.called
 
 
+def test_typescript_command_exports_operation_paths(
+    runner: CliRunner, create_module: Callable[[str], ModuleType], tmp_path: Path
+) -> None:
+    module = create_module(
+        """
+from litestar import Litestar, post
+from litestar.params import FromPath
+
+@post("/api/access/login", operation_id="AccountLogin")
+async def login() -> None:
+    pass
+
+@post("/v2/apps/{app_id:int}/deployments/{deployment_id:int}/cancel", operation_id="CancelDeployment")
+async def cancel(app_id: FromPath[int], deployment_id: FromPath[int]) -> None:
+    pass
+
+app = Litestar([login, cancel])
+"""
+    )
+    output = tmp_path / "api.ts"
+    result = runner.invoke(
+        cli_command, ["--app", f"{module.__name__}:app", "schema", "typescript", "--output", str(output)]
+    )
+    assert result.exit_code == 0, result.output
+    generated = output.read_text()
+    _, login_and_rest = generated.split("export namespace AccountLogin", 1)
+    login, cancel = login_and_rest.split("export namespace CancelDeployment", 1)
+    assert 'export const Path = "/api/access/login";' in login
+    assert 'export const Path = "/v2/apps/{app_id}/deployments/{deployment_id}/cancel";' in cancel
+
+
 def test_cli_importable_without_pyyaml(monkeypatch: pytest.MonkeyPatch) -> None:
     """The CLI must not require pyyaml at import time.
 

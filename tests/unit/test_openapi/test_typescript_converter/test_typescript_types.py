@@ -89,6 +89,11 @@ def test_typescript_const() -> None:
     assert const.write() == "export const MyConstant: number;"
 
 
+def test_typescript_const_literal_escapes_string() -> None:
+    const = TypeScriptConst(name="Path", value=TypeScriptLiteral('/quote"/back\\slash'))
+    assert const.write() == r'export const Path = "/quote\"/back\\slash";'
+
+
 def test_typescript_namespace() -> None:
     first_prop = TypeScriptProperty(required=True, key="aProp", value=TypeScriptPrimitive("string"))
     second_prop = TypeScriptProperty(required=True, key="bProp", value=TypeScriptPrimitive("number"))

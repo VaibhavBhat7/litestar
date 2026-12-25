@@ -115,6 +115,28 @@ controlled by the options of ``litestar run`` and their ``LITESTAR_*`` variables
     UVICORN_LOOP=asyncio litestar run
 
 
+Generating TypeScript
+---------------------
+
+Use ``litestar schema typescript`` to generate TypeScript from the application OpenAPI schema:
+
+.. code-block:: shell
+
+    litestar --app=my_application.app:app schema typescript --output api-specs.ts
+
+Each operation namespace exports a runtime ``Path`` string. For an operation with the ID ``AccountLogin``,
+clients can use it directly:
+
+.. code-block:: typescript
+
+    import { API } from "./api-specs";
+
+    router.post(API.AccountLogin.Path, form);
+
+Parameterized paths contain placeholders such as ``{app_id}``. Clients must replace each placeholder with a
+URL-encoded value before making a request.
+
+
 Extending the CLI
 -----------------
 

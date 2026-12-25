@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -24,7 +25,7 @@ __all__ = (
 
 def _as_string(value: Any) -> str:
     if isinstance(value, str):
-        return f'"{value}"'
+        return json.dumps(value)
 
     if isinstance(value, bool):
         return "true" if value else "false"
@@ -278,11 +279,13 @@ class TypeScriptConst(TypeScriptContainer):
         """Write a typescript const.
 
         Example:
-            export const MyConst: number;
+            export const Path = "/api/access/login";
 
         Returns:
             A typescript string
         """
+        if isinstance(self.value, TypeScriptLiteral):
+            return f"export const {self.name} = {self.value.write()};"
         return f"export const {self.name}: {self.value.write()};"
 
 
@@ -297,8 +300,8 @@ class TypeScriptNamespace(TypeScriptContainer):
         """Write a typescript namespace.
 
         Example:
-            export MyNamespace {
-                export const MyConst: number;
+            export namespace MyNamespace {
+                export const Path = "/api/access/login";
             }
 
         Returns:
